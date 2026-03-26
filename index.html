@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Owesh Mehmood Chaiwala | Data Science Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0a0f1e;
+    --navy-mid: #111827;
+    --navy-light: #1e2a3a;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e6c0;
+    --slate: #8899aa;
+    --white: #f4f6f9;
+    --text: #d0dae8;
+    --text-muted: #7a8fa5;
+    --border: rgba(201,168,76,0.15);
+    --card-bg: rgba(30,42,58,0.6);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 90% 100%, rgba(14,40,80,0.5) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(10,15,30,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    overflow: hidden;
+  }
+  .hero-grid-line {
+    position: absolute; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .hero-grid-line:nth-child(1) { left: 25%; }
+  .hero-grid-line:nth-child(2) { left: 50%; }
+  .hero-grid-line:nth-child(3) { left: 75%; }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 820px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.73rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-tagline {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin: 1.5rem 0 2.5rem;
+    font-weight: 400;
+    max-width: 560px;
+    border-left: 2px solid var(--gold);
+    padding-left: 1rem;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+  .btn-outline:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+  .hero-stats {
+    position: absolute; right: 5%; bottom: 12%;
+    display: flex; flex-direction: column; gap: 2rem;
+    z-index: 2;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.68rem; text-transform: uppercase;
+    letter-spacing: 0.15em; color: var(--text-muted);
+  }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; padding: 6rem 5%; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 60px;
+    height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700; color: var(--white); line-height: 1.15;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .about-text p { color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.98rem; line-height: 1.85; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+  .info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 1.2rem 1.5rem;
+    backdrop-filter: blur(8px);
+  }
+  .info-card-label {
+    font-size: 0.68rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem;
+  }
+  .info-card-value { font-size: 0.9rem; color: var(--white); font-weight: 400; }
+
+  /* SKILLS */
+  .skills-section { background: rgba(14,22,40,0.5); }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.25rem;
+  }
+  .skill-group {
+    background: var(--card-bg); border: 1px solid var(--border);
+    padding: 1.75rem; backdrop-filter: blur(8px);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .skill-group:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .skill-group-title {
+    font-size: 0.68rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.73rem;
+    padding: 0.28rem 0.65rem;
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold-pale); border-radius: 2px;
+  }
+
+  /* EXPERIENCE */
+  .timeline { display: flex; flex-direction: column; }
+  .timeline-item {
+    display: grid; grid-template-columns: 180px 1px 1fr;
+    gap: 0 2rem; padding-bottom: 3rem;
+  }
+  .timeline-date { text-align: right; padding-top: 0.2rem; }
+  .timeline-date-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.73rem; color: var(--gold); display: block;
+  }
+  .timeline-date-company {
+    font-size: 0.7rem; color: var(--text-muted);
+    margin-top: 0.25rem; display: block;
+  }
+  .timeline-line { position: relative; background: var(--border); }
+  .timeline-line::before {
+    content: ''; position: absolute;
+    top: 8px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 10px; background: var(--gold);
+    border-radius: 50%; box-shadow: 0 0 0 4px rgba(201,168,76,0.15);
+  }
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--white); margin-bottom: 0.75rem;
+  }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 0.87rem; color: var(--text-muted);
+    padding: 0.28rem 0 0.28rem 1.2rem;
+    position: relative; line-height: 1.65;
+  }
+  .timeline-bullets li::before {
+    content: '▸'; position: absolute; left: 0;
+    color: var(--gold); font-size: 0.68rem; top: 0.42rem;
+  }
+  .highlight { color: var(--gold) !important; font-weight: 500; }
+
+  /* LEADERSHIP */
+  .leadership-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 1rem;
+  }
+  .leadership-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    padding: 1.5rem; text-align: center;
+    transition: border-color 0.25s, transform 0.25s;
+    backdrop-filter: blur(8px);
+  }
+  .leadership-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .leadership-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+  .leadership-title { font-size: 0.88rem; font-weight: 500; color: var(--white); margin-bottom: 0.25rem; }
+  .leadership-org { font-size: 0.72rem; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .edu-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    padding: 2rem; backdrop-filter: blur(8px);
+    transition: transform 0.25s;
+  }
+  .edu-card:hover { transform: translateY(-3px); }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--white); font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .edu-school { font-size: 0.88rem; color: var(--gold); margin-bottom: 0.25rem; font-weight: 500; }
+  .edu-year { font-family: 'DM Mono', monospace; font-size: 0.73rem; color: var(--text-muted); }
+
+  /* PROJECTS */
+  .projects-section { background: rgba(14,22,40,0.5); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    padding: 2rem; backdrop-filter: blur(8px);
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s;
+  }
+  .project-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: rgba(201,168,76,0.1); line-height: 1; margin-bottom: 0.5rem;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--white); margin-bottom: 0.75rem;
+  }
+  .project-desc {
+    font-size: 0.87rem; color: var(--text-muted);
+    line-height: 1.7; margin-bottom: 1.25rem;
+  }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tool-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    padding: 0.22rem 0.55rem;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.18);
+    color: var(--gold-pale); border-radius: 2px;
+  }
+
+  /* CONTACT */
+  .contact-section { text-align: center; padding: 5rem 5%; border-top: 1px solid var(--border); }
+  .contact-email {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    color: var(--white); text-decoration: none;
+    transition: color 0.25s; display: block;
+    margin: 1rem 0 2rem;
+  }
+  .contact-email:hover { color: var(--gold); }
+  footer {
+    text-align: center; padding: 1.5rem;
+    font-size: 0.72rem; color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.1em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .timeline-item { grid-template-columns: 1fr; }
+    .timeline-date { text-align: left; }
+    .timeline-line { display: none; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Owesh Chaiwala</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-line"></div>
+  <div class="hero-grid-line"></div>
+  <div class="hero-grid-line"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Data Science Graduate Student</div>
+    <h1>Owesh<br/><span>Mehmood</span><br/>Chaiwala</h1>
+    <p class="hero-tagline">Aspiring Data Analyst & Machine Learning Enthusiast · University of Michigan-Dearborn</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-gold">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">ML Projects</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">57+</div>
+      <div class="stat-label">Branches Analyzed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12%</div>
+      <div class="stat-label">Cost Reduction</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-up">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Data-Driven.<br/>Leader by Nature.</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>I am a Master's student in <strong>Data Science at the University of Michigan-Dearborn</strong> with a strong foundation in Computer Science Engineering, specializing in Artificial Intelligence and Machine Learning.</p>
+      <p>I have hands-on experience in <strong>data analysis, machine learning, and problem-solving</strong> through academic projects and professional roles — from reducing transportation costs by 12% through route optimization to building forecasting models that informed fleet allocation decisions across 57+ branches.</p>
+      <p>Beyond analytics, I've led teams as the <strong>Head of Sponsorship and Public Relations at ACM</strong> and captained my college football team, experiences that sharpened my leadership, communication, and team management skills.</p>
+      <p>I am actively seeking opportunities in <strong>data analytics and data science</strong> where I can leverage data to uncover insights, solve real-world problems, and drive impactful decision-making.</p>
+    </div>
+    <div class="about-sidebar fade-up">
+      <div class="info-card">
+        <div class="info-card-label">Currently</div>
+        <div class="info-card-value">M.S. Data Science · University of Michigan-Dearborn</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Background</div>
+        <div class="info-card-value">B.E. Computer Science Engineering (AI & ML)</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Location</div>
+        <div class="info-card-value">Michigan, United States</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Open To</div>
+        <div class="info-card-value">Data Analyst · Data Scientist · ML Engineer Roles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-header fade-up">
+    <div class="section-label">Technical Expertise</div>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group fade-up">
+      <div class="skill-group-title">Programming</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">R</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-title">Data Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Tableau</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Excel</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-title">ML Libraries</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Scikit-learn</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-title">Concepts</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Machine Learning</span>
+        <span class="skill-tag">Data Mining</span>
+        <span class="skill-tag">Statistical Analysis</span>
+        <span class="skill-tag">Time Series</span>
+        <span class="skill-tag">ARIMA</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Leadership</span>
+        <span class="skill-tag">Communication</span>
+        <span class="skill-tag">Team Management</span>
+        <span class="skill-tag">Agile</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-up">
+    <div class="section-label">Work History</div>
+    <h2 class="section-title">Professional Experience</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item fade-up">
+      <div class="timeline-date">
+        <span class="timeline-date-text">Aug 2025 – Present</span>
+        <span class="timeline-date-company">Picasso Cafe PRG Michigan</span>
+      </div>
+      <div class="timeline-line"></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Operations & Data Support Associate</div>
+        <ul class="timeline-bullets">
+          <li>Tracked daily sales, transaction volume, and product mix using POS reports and Excel, supporting data-driven inventory planning and staffing decisions.</li>
+          <li>Analyzed peak-hour demand patterns and customer flow to identify operational bottlenecks and improve service efficiency.</li>
+          <li>Monitored inventory usage trends to help reduce stock shortages and food waste.</li>
+          <li>Maintained accurate transaction records and ensured data integrity in daily sales reporting.</li>
+          <li>Collaborated with cafe supervisors to support process optimization and consistent service performance.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item fade-up">
+      <div class="timeline-date">
+        <span class="timeline-date-text">Jun 2023 – Nov 2024</span>
+        <span class="timeline-date-company">Gujrat Transport Service</span>
+      </div>
+      <div class="timeline-line"></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Business Analyst</div>
+        <ul class="timeline-bullets">
+          <li>Analyzed logistics and cost data across <span class="highlight">57+ branches</span> using SQL and Python, identifying route inefficiencies that reduced transportation costs by <span class="highlight">12%</span>.</li>
+          <li>Built forecasting and time-series models (ARIMA, regression) to predict shipment volume and lane demand, supporting capacity planning and fleet allocation.</li>
+          <li>Performed statistical analysis and feature engineering to identify key cost drivers including shipment frequency, load factor, distance, and turnaround time.</li>
+          <li>Designed Tableau dashboards and KPI frameworks tracking cost per shipment, route utilization, and forecast accuracy for leadership decision-making.</li>
+          <li>Automated data pipelines and reporting workflows; partnered with operations and finance teams to deliver ad-hoc analysis in an Agile environment.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section style="padding-top:0; position:relative; z-index:1;">
+  <div class="section-header fade-up">
+    <div class="section-label">Leadership</div>
+    <h2 class="section-title">Roles &amp; Involvement</h2>
+  </div>
+  <div class="leadership-grid">
+    <div class="leadership-card fade-up">
+      <div class="leadership-icon">📢</div>
+      <div class="leadership-title">Head of Public Relations</div>
+      <div class="leadership-org">ACM MHSSCOE · 2023–2024</div>
+    </div>
+    <div class="leadership-card fade-up">
+      <div class="leadership-icon">🤝</div>
+      <div class="leadership-title">Head of Sponsorship</div>
+      <div class="leadership-org">ACM MHSSCOE · 2022–2023</div>
+    </div>
+    <div class="leadership-card fade-up">
+      <div class="leadership-icon">🎭</div>
+      <div class="leadership-title">Cultural Secretary</div>
+      <div class="leadership-org">SACE 2K24</div>
+    </div>
+    <div class="leadership-card fade-up">
+      <div class="leadership-icon">⚽</div>
+      <div class="leadership-title">Team Captain</div>
+      <div class="leadership-org">College Football Team</div>
+    </div>
+    <div class="leadership-card fade-up">
+      <div class="leadership-icon">🎪</div>
+      <div class="leadership-title">Event Chair</div>
+      <div class="leadership-org">Student Activities Board · 2024–2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:rgba(14,22,40,0.5);">
+  <div class="section-header fade-up">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card fade-up">
+      <div class="edu-degree">Master of Science in Data Science</div>
+      <div class="edu-school">University of Michigan-Dearborn</div>
+      <div class="edu-year">2025 – Present</div>
+    </div>
+    <div class="edu-card fade-up">
+      <div class="edu-degree">Bachelor of Engineering — Computer Science</div>
+      <div class="edu-school">Specialization: Artificial Intelligence & Machine Learning</div>
+      <div class="edu-year">Completed</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-section">
+  <div class="section-header fade-up">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Featured Projects</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card fade-up">
+      <div class="project-num">01</div>
+      <div class="project-title">Customer Churn Prediction Model</div>
+      <div class="project-desc">Built a machine learning classification model to predict customer churn, identifying key churn factors to improve retention strategy insights and business decision-making.</div>
+      <div class="project-tools">
+        <span class="tool-tag">Python</span>
+        <span class="tool-tag">Pandas</span>
+        <span class="tool-tag">Scikit-learn</span>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">02</div>
+      <div class="project-title">Sales Data Analysis Dashboard</div>
+      <div class="project-desc">Developed an interactive dashboard to analyze sales trends and KPIs, visualizing business performance and surfacing actionable insights for stakeholder decision-making.</div>
+      <div class="project-tools">
+        <span class="tool-tag">Tableau</span>
+        <span class="tool-tag">Power BI</span>
+        <span class="tool-tag">Excel</span>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">03</div>
+      <div class="project-title">Data Mining & Pattern Analysis</div>
+      <div class="project-desc">Applied clustering and association rule mining techniques to uncover hidden patterns in datasets, deriving actionable insights through advanced statistical methods.</div>
+      <div class="project-tools">
+        <span class="tool-tag">Python</span>
+        <span class="tool-tag">R</span>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">04</div>
+      <div class="project-title">Football Performance Analytics</div>
+      <div class="project-desc">Analyzed player and team performance metrics to optimize game strategies, combining sports domain knowledge with data analytics for a compelling real-world application.</div>
+      <div class="project-tools">
+        <span class="tool-tag">Python</span>
+        <span class="tool-tag">Excel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-label" style="justify-content:center;">Let's Connect</div>
+  <h2 class="section-title fade-up" style="margin:0.5rem 0;">Open to Opportunities</h2>
+  <a class="contact-email fade-up" href="mailto:owesh@umich.edu">owesh@umich.edu</a>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;" class="fade-up">
+    <a href="#" class="btn btn-gold">LinkedIn</a>
+    <a href="#" class="btn btn-outline">GitHub</a>
+    <a href="#" class="btn btn-outline">Download Resume</a>
+  </div>
+</section>
+
+<footer>
+  © 2025 Owesh Mehmood Chaiwala &nbsp;·&nbsp; Data Science Graduate Student &nbsp;·&nbsp; University of Michigan-Dearborn
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
